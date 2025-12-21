@@ -5,7 +5,6 @@ import Loading from '../components/Loading';
 import '../assets/Home.css';
 import Icon from '../components/Icon';
 import usePageTitle from '../hooks/usePageTitle';
-import { API_URL } from '../data/constants';
 
 export default function Home() {
   const [products, setProducts] = useState([]);
@@ -16,7 +15,7 @@ export default function Home() {
 
   useEffect(() => {
     // Fetch products
-    fetch(`${API_URL}/products/`)
+    fetch('http://localhost:8000/api/products/')
       .then(res => res.json())
       .then(data => {
         setProducts(data.slice(0, 20));
@@ -24,7 +23,7 @@ export default function Home() {
       .catch(err => console.error('Error loading products:', err));
 
     // Fetch categories
-    fetch(`${API_URL}/categories/`)
+    fetch('http://localhost:8000/api/categories/')
       .then(res => res.json())
       .then(data => {
         const items = Array.isArray(data) ? data : (data.results || []);
