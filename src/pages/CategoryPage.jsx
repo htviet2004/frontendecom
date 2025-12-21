@@ -6,6 +6,7 @@ import Loading from '../components/Loading';
 import '../assets/CategoryPage.css';
 import Icon from '../components/Icon';
 import usePageTitle from '../hooks/usePageTitle';
+import { API_URL } from '../data/constants';
 
 export default function CategoryPage() {
   const params = useParams();
@@ -34,8 +35,8 @@ export default function CategoryPage() {
       setError(null);
       try {
         const [cRes, pRes] = await Promise.all([
-          fetch('http://localhost:8000/api/categories/').then(r => r.json()),
-          fetch('http://localhost:8000/api/products/').then(r => r.json())
+          fetch(`${API_URL}/categories/`).then(r => r.json()),
+          fetch(`${API_URL}/products/`).then(r => r.json())
         ]);
         if (cancelled) return;
         
